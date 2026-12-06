@@ -14,9 +14,9 @@ exports.handler = async (event) => {
     const formData = new FormData();
     formData.append('image', new Blob([imageBuffer], { type: 'image/png' }), 'imagem.png');
     formData.append('mask', new Blob([maskBuffer], { type: 'image/png' }), 'mascara.png');
-    formData.append('prompt', prompt || 'Remove the marked object and reconstruct the background naturally');
+    formData.append('prompt', prompt || 'Completely remove the marked object, fill the area with natural beach sand, palm trees and sky, seamless, photorealistic, no trace of the object, no blur');
     const respostaHF = await fetch(
-      'https://router.huggingface.co/hf-inference/models/stabilityai/stable-diffusion-2-inpainting',
+      'https://router.huggingface.co/hf-inference/models/runwayml/stable-diffusion-inpainting',
       { method: 'POST', headers: { Authorization: `Bearer ${process.env.HF_TOKEN}` }, body: formData }
     );
     if (!respostaHF.ok) {
